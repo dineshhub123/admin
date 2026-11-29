@@ -4,7 +4,7 @@ import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatDialog } from '@angular/material/dialog';
 import { ProductEditDialogComponent } from '../product-edit-dialog/product-edit-dialog.component';
-import { environment } from 'src/environments/environment.prod';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-product-list',
@@ -147,6 +147,9 @@ export class ProductListComponent {
               category: product.category,
               sub_category: product.sub_category ?? product.subcategory ?? product.p_subcategory,
               product_price: product.product_price,
+              product_mrp_price: product.product_mrp_price ?? product.p_mrp ?? '',
+              product_discount: product.product_discount ?? product.p_discount ?? '',
+              product_description: product.product_description ?? product.p_description ?? '',
               shelf_code: product.shelf_code,
               color: variant.color ?? variant.p_color ?? '',
               editColor: variant.color ?? variant.p_color ?? '',

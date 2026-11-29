@@ -46,6 +46,20 @@
         <input matInput type="text" formControlName="shelf_code" placeholder="Ex : A-03-D1">
       </mat-form-field>
     </div>
+    <div class="row">
+      <mat-form-field appearance="outline" class="col-md-6">
+        <mat-label>MRP (₹)</mat-label>
+        <input matInput type="number" min="0" formControlName="product_mrp_price">
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="col-md-6">
+        <mat-label>Discount (₹)</mat-label>
+        <input matInput type="number" min="0" formControlName="product_discount">
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="col-md-12">
+        <mat-label>Description</mat-label>
+        <textarea matInput rows="4" formControlName="product_description"></textarea>
+      </mat-form-field>
+    </div>
 <div class="note-box">
   <div class="note-title">📌 Note:</div>
   <div>• A, B, C, D, E, F → Rack Number</div>

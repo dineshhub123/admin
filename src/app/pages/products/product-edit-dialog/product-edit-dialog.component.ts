@@ -25,6 +25,9 @@ export class ProductEditDialogComponent {
       product_name: ['', Validators.required],
       product_id: [''],
       product_price: ['', [Validators.required]],
+      product_mrp_price: [''],
+      product_discount: [''],
+      product_description: [''],
       color: [''],
       stock: ['', [Validators.required]],
       shelf_code: [''],
@@ -74,6 +77,9 @@ export class ProductEditDialogComponent {
     formData.append('product_color', selectedFiels.editColor || selectedFiels.color || '');
     formData.append('p_name', selectedFiels.product_name);
     formData.append('price', selectedFiels.product_price);
+    formData.append('p_mrp', String(selectedFiels.product_mrp_price ?? ''));
+    formData.append('p_discount', String(selectedFiels.product_discount ?? ''));
+    formData.append('p_description', selectedFiels.product_description ?? '');
     const sizes = this.sizeStocks.getRawValue();
     const totalStock = sizes.length
       ? sizes.reduce((total: number, sizeStock: any) => total + (Number(sizeStock.stock) || 0), 0)

@@ -1,5 +1,6 @@
 export const environment = {
   production: false,
+  imageBaseUrl: 'https://dev.ruralx.in/api/',  
   firebase: {
     apiKey: "xxxx",
     authDomain: "xxxx",
