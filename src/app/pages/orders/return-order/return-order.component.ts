@@ -9,6 +9,7 @@ import { MatPaginator } from '@angular/material/paginator';
 })
 export class ReturnOrderComponent {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
+  private refundRequestsInProgress = new Set<number>();
   displayedColumns: string[] = [
     'index',
     'return_id',
@@ -64,11 +65,68 @@ export class ReturnOrderComponent {
       this.allReturnOrderData();
     })
   }
-  processRefund(id: number) {
-    // call refund api here 
-    this.apiService.completeRefund(id).subscribe(() => {
-      this.allReturnOrderData();
-    })
+
+processRefund(id: number) {
+
+  if (this.refundRequestsInProgress.has(id)) {
+    return;
+  }
+
+  if (!confirm('Are you sure you want to initiate this refund?')) {
+    return;
+  }
+
+  this.refundRequestsInProgress.add(id);
+
+  this.apiService.completeRefund(id).subscribe({
+
+    next: (res: any) => {
+
+      if (res && res.status) {
+
+        const refundStatus = res.data?.refund_status || 'processing';
+        const refundId = res.data?.refund_id || '';
+        const returnOrder = this.dataSource.data.find((item: any) => String(item.return_id) === String(id));
+
+        if (returnOrder) {
+          returnOrder.refund_status = refundStatus;
+          this.dataSource.data = [...this.dataSource.data];
+        }
+
+        alert(
+          `Refund request accepted.\n` +
+          `Refund ID: ${refundId}\n` +
+          `Status: ${refundStatus}`
+        );
+
+      } else {
+
+        alert(
+          res?.message ||
+          'Refund request could not be completed.'
+        );
+      }
+
+      this.refundRequestsInProgress.delete(id);
+    },
+
+    error: (err: any) => {
+
+      console.error('Return refund request:', err);
+
+      alert(
+        err.error?.message ||
+        'Refund result is uncertain. Check Razorpay Dashboard before retrying.'
+      );
+
+      this.refundRequestsInProgress.delete(id);
+    }
+  });
+}
+
+
+  isRefundProcessing(id: number): boolean {
+    return this.refundRequestsInProgress.has(id);
   }
 
   shippingReplacement(id: number){
@@ -86,8 +144,6 @@ export class ReturnOrderComponent {
   }
 
 }
-
-
 
 
 

@@ -25,6 +25,7 @@ table {
 .Approved { color: green; font-weight: 600; }
 .Pickup_Scheduled { color: #2196f3; font-weight: 600; }
 .Picked_Up { color: purple; font-weight: 600; }
+.Refund_Processing { color: #e67e22; font-weight: 600; }
 .Refund_Completed { color: teal; font-weight: 600; }
 .Rejected { color: red; font-weight: 600; }
 .info { color: #2196f3; margin-right: 10px;}

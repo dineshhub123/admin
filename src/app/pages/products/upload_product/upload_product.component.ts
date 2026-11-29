@@ -129,7 +129,7 @@ export class UploadComponent implements OnInit {
       'Accessories': ['sunglass', 'cap', 'tie', 'cufflink', 'bracelet', 'chain', 'scarf', 'hair_accessor', 'mitten'],
       'Handbags': ['handbag', 'clutch', 'tote', 'sling_bag'],
       'Jewellery & Watches': ['jewellery', 'watch'],
-      'Beauty Accessories': ['lip', 'foundation', 'powder', 'kajal', 'mascara', 'nail', 'makeup'],
+      'Beauty Accessories': ['lip', 'foundation', 'powder', 'kajal', 'mascara', 'nail', 'makeup', 'hair'],
       'School Accessories': ['school_bag', 'lunch_bag', 'backpack'],
       'Baby Clothing': ['onesie', 'romper', 'jumpsuit', 'bodysuit', 'co_ords', 'tshirt', 'shirt', 'frock', 'dress', 'top', 'pant', 'legging', 'short'],
       'Baby Footwear': ['shoe', 'sandal', 'slipper', 'bootie', 'sock'],
@@ -388,7 +388,7 @@ export class UploadComponent implements OnInit {
   productForm: FormGroup;
   private readonly sizeOptionsByType: Record<string, string[]> = {
     'No Size': ['No Size'],
-    Clothing: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'],
+    'Clothing': ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL','XXXXL','Free Size'],
     'Kids Age': ['0-6 Months', '6-12 Months', '12-18 Months', '18-24 Months', '2-4 Years', '4-6 Years', '6-8 Years', '8-10 Years', '10-12 Years', '12-14 Years', '14-16 Years'],
     'Footwear - Men': ['6', '7', '8', '9', '10', '11', '12'],
     'Footwear - Women': ['4', '5', '6', '7', '8', '9', '10'],
@@ -472,12 +472,22 @@ export class UploadComponent implements OnInit {
 
 
 async onSelectFile(event: any, index: number): Promise<void> {
-  const files: FileList = event.target.files;
+  const input = event.target as HTMLInputElement;
+  const files: FileList | null = input.files;
 
   if (!files || files.length === 0) return;
 
-  const compressedFiles: File[] = [];
+  const selectedFiles = Array.from(files);
+  const supportedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+  const unsupportedFile = selectedFiles.find(file => !supportedTypes.includes(file.type.toLowerCase()));
 
+  if (unsupportedFile) {
+    this.toastr.error(`${unsupportedFile.name} is not a supported image. Select a JPG, PNG, or WebP image.`);
+    input.value = '';
+    return;
+  }
+
+  const compressedFiles: File[] = [];
   const options = {
     maxWidthOrHeight: 1600,
     initialQuality: 0.85,
@@ -485,16 +495,19 @@ async onSelectFile(event: any, index: number): Promise<void> {
     fileType: 'image/webp'
   };
 
-  for (const file of Array.from(files)) {
+  for (const file of selectedFiles) {
     try {
       const compressedBlob = await imageCompression(file, options);
 
-      // Ensure filename has .webp extension
+      if (compressedBlob.type.toLowerCase() !== 'image/webp') {
+        throw new Error('Image conversion did not produce WebP data.');
+      }
+
       const webpFile = new File(
         [compressedBlob],
         file.name.replace(/\.[^/.]+$/, '.webp'),
         {
-          type: 'image/webp',
+          type: compressedBlob.type,
           lastModified: Date.now()
         }
       );
@@ -516,7 +529,9 @@ async onSelectFile(event: any, index: number): Promise<void> {
 
     } catch (error) {
       console.error('Image compression failed:', error);
-      compressedFiles.push(file);
+      this.toastr.error(`Could not convert ${file.name} to WebP. Please try another image.`);
+      input.value = '';
+      return;
     }
   }
 
@@ -574,8 +589,8 @@ async onSelectFile(event: any, index: number): Promise<void> {
     }));
     this.apiService.uploadData(formData).subscribe({
       next: (res: any) => {
+        this.isLoading = false;
         if (res?.success) {
-          this.isLoading = false;
           this.toastr.success('Product Uploaded Successfully');
           this.productForm.reset();
           this.selectedMainCategory = null;
@@ -592,7 +607,8 @@ async onSelectFile(event: any, index: number): Promise<void> {
       },
       error: (err) => {
         console.error('Upload failed:', err);
-        this.toastr.error('Server error while uploading');
+        this.isLoading = false;
+        this.toastr.error(err?.error?.message || err?.error?.error || 'Server error while uploading');
       }
     });
 

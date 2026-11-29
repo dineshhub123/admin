@@ -213,7 +213,8 @@
                 <div class="col-md-6">
                   <div class="file-inputs mb-3">
                     <label>Image</label>
-                    <input type="file" (change)="onSelectFile($event, i)" multiple required />
+                    <input type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                      (change)="onSelectFile($event, i)" multiple required />
                   </div>
                 </div>
                 <div class="col-md-6">

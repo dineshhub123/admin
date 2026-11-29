@@ -67,7 +67,6 @@ export const ADMIN_CATEGORY_MASTER = [
       { key: "belts", label: "Belts" },
       { key: "scarves", label: "Scarves & Stoles" },
       { key: "sunglasses", label: "Sunglasses" },
-      { key: "hair_accessories", label: "Hair Accessories" },
 
       // 💄 Beauty & Cosmetics
       { key: "lipsticks", label: "Lipsticks" },
@@ -76,6 +75,7 @@ export const ADMIN_CATEGORY_MASTER = [
       { key: "kajal_eyeliner", label: "Kajal & Eyeliner" },
       { key: "mascara", label: "Mascara" },
       { key: "nail_polish", label: "Nail Polish" },
+      { key: "hair_accessories", label: "Hair Accessories" },
       { key: "makeup_kits", label: "Makeup Kits" },
 
       // 🧴 Personal Care

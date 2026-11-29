@@ -41,27 +41,31 @@ td,th{
     white-space:nowrap;
 }
 .status-completed{
-    display:inline-block;
+    display:inline-flex;
     background:#E8F5E9;   /* light green */
     color:#2E7D32;        /* dark green */
     border:1px solid #81C784;
-    padding:6px 36px;
-    border-radius:4px;
-    font-size:14px;
-    font-weight:600;
-    text-align:center;
+}
+.refund-action {
+  box-sizing: border-box;
+  width: 210px;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
 }
 .btn-refund {
   background-color: #dc3545;
   color: #fff;
   border: none;
-  padding: 8px 36px;
-  border-radius: 5px;
+  display: inline-flex;
   cursor: pointer;
-  font-size: 14px;
-  font-weight: 500;
   transition: background-color 0.3s ease;
-  cursor: pointer;
 }
 
 .btn-refund:hover {
@@ -76,17 +80,11 @@ td,th{
   background-color: #fd7e14;
   color: #fff;
   border: none;
-  padding: 8px 16px;
-  border-radius: 5px;
+  display: inline-flex;
   cursor: default;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
 }
 
-.btn-processing:hover {
-  background-color: #e96b09;
-}
+
 .mat-mdc-header-row {
   background-color: #0a4984;   /* your brand color */
 }

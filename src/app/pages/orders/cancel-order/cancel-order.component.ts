@@ -32,25 +32,6 @@ ngOnInit(){
   this.paginator.pageSize = 5;
 
 }
-// updateRefundStatus(row: any, refundStatus: string): void {
-
-//   const payload = {
-//     order_id: row.order_id,
-//     refund_status: refundStatus
-//   };
-
-//  this.apiService.updateCancelOrderStatus(payload).subscribe({
-//     next: (res: any) => {
-//       if (res.status) {
-//         row.refund_status = refundStatus;
-//       } 
-//     },
-//     error: (err) => {
-//       console.error(err);
-//       alert('Failed to update refund status');
-//     }
-//   });
-// }
 
 updateRefundStatus(row: any, refundStatus: string): void {
 
