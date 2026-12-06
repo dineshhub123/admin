@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, TemplateRef, ViewChild } from '@angular/core';
 import { ApiService } from 'src/app/api.service';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
@@ -15,6 +15,7 @@ export class ProductListComponent {
   imageBaseUrl = environment.imageBaseUrl;
   dataSource = new MatTableDataSource<any>();
   @ViewChild(MatPaginator) paginator!: MatPaginator;
+  @ViewChild('imagePreview') imagePreview!: TemplateRef<unknown>;
   products: any[] = [];
   isLoading: boolean = false;
   selectedStock: string = 'All'
@@ -35,6 +36,19 @@ export class ProductListComponent {
   ];
 
   constructor(public apiService: ApiService, private dialog: MatDialog) { }
+
+  openImagePreview(image: string, productName: string): void {
+    this.dialog.open(this.imagePreview, {
+      data: {
+        imageUrl: this.imageBaseUrl + image,
+        alt: `Full-size image of ${productName}`
+      },
+      width: '95vw',
+      height: '95vh',
+      maxWidth: '100vw',
+      panelClass: 'product-image-preview-dialog'
+    });
+  }
 
   ngOnInit(): void {
     this.getProductList();

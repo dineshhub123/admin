@@ -19,6 +19,14 @@
             </td>
         </ng-container>
 
+        <!-- Product Name -->
+        <ng-container matColumnDef="product_name">
+            <th mat-header-cell *matHeaderCellDef>Product Name</th>
+            <td mat-cell *matCellDef="let row" class="product-name-cell">
+                {{ getProductName(row) }}
+            </td>
+        </ng-container>
+
         <!-- Customer -->
         <ng-container matColumnDef="customer_name">
             <th mat-header-cell *matHeaderCellDef>Customer</th>

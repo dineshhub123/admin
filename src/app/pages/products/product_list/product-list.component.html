@@ -65,7 +65,12 @@
   <ng-container matColumnDef="images">
     <th mat-header-cell *matHeaderCellDef>Images</th>
     <td mat-cell *matCellDef="let element">
-       <img *ngIf="element.images?.length" class="img-responsive img-tbl" [src]="imageBaseUrl + element.images[0]">
+       <img *ngIf="element.images?.length" class="img-responsive img-tbl image-zoom-trigger"
+         [src]="imageBaseUrl + element.images[0]" [alt]="element.product_name"
+         [attr.aria-label]="'View full-size image of ' + element.product_name" role="button" tabindex="0"
+         (click)="openImagePreview(element.images[0], element.product_name)"
+         (keydown.enter)="openImagePreview(element.images[0], element.product_name)"
+         (keydown.space)="openImagePreview(element.images[0], element.product_name); $event.preventDefault()">
     </td>
   </ng-container>
 
@@ -183,3 +188,13 @@
 </ng-template>
 
 </mat-card>
+
+<ng-template #imagePreview let-data let-dialogRef="dialogRef">
+  <div mat-dialog-content class="product-image-preview-content">
+    <img [src]="data.imageUrl" [alt]="data.alt" class="product-image-preview">
+    <button mat-icon-button class="product-image-preview-close" aria-label="Close image preview"
+      (click)="dialogRef.close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+</ng-template>

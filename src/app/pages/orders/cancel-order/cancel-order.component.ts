@@ -15,6 +15,7 @@ constructor(private apiService:ApiService){}
 displayedColumns: string[] = [
   'index',
   'order_id',
+  'product_name',
   'customer_name',
   'mobile',
   'payment_method',
@@ -31,6 +32,14 @@ ngOnInit(){
   this.dataSource.paginator = this.paginator;
   this.paginator.pageSize = 5;
 
+}
+
+getProductName(row: any): string {
+  if (Array.isArray(row.product_names)) {
+    return row.product_names.filter(Boolean).join(', ') || row.product_name || '—';
+  }
+
+  return row.product_name || row.product_names || '—';
 }
 
 updateRefundStatus(row: any, refundStatus: string): void {
