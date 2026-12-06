@@ -1,9 +1,9 @@
 // order-view.component.ts
-import { Component, ViewChild, ElementRef } from '@angular/core';
+import { Component, ViewChild, ElementRef, TemplateRef } from '@angular/core';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { ApiService } from 'src/app/api.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { environment } from 'src/environments/environment.prod';
+import { environment } from 'src/environments/environment';
 import { OrderNotificationService } from 'src/app/order-notification.service';
 import { MatDialog } from '@angular/material/dialog';
 import { ShippingLabelComponent } from '../shipping-lable/shipping-label.component';
@@ -18,6 +18,7 @@ import { LoginService } from 'src/app/login.service';
   styleUrls: ['./order-view.component.css'],
 })
 export class OrderViewComponent {
+  @ViewChild('imagePreview') imagePreview!: TemplateRef<unknown>;
   role:any;
   imageBaseUrl = environment.imageBaseUrl
   public orderDetailData: any;
@@ -403,6 +404,16 @@ callStatusApiAfterVideo(data:any){
 
   handleImageError(event: any) {
     event.target.src = 'assets/uploads/shirt.jpg';
+  }
+
+  openImagePreview(image: string): void {
+    this.dialog.open(this.imagePreview, {
+      data: { imageUrl: this.imageBaseUrl + image },
+      width: '95vw',
+      height: '95vh',
+      maxWidth: '100vw',
+      panelClass: 'image-preview-dialog'
+    });
   }
 
   getTopBarTitle(): string {

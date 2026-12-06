@@ -95,26 +95,53 @@
       </table>
     </div>
 
-    <!-- User Information -->
-    <h5>User Information</h5>
-    <table class="meta-table">
-      <tr>
-        <th>Name:</th>
-        <td>{{ orderDetailData?.delivery_address.name | titlecase}}</td>
-      </tr>
-      <tr>
-        <th>Email:</th>
-        <td>{{ orderDetailData?.delivery_address.email }}</td>
-      </tr>
-      <tr>
-        <th>Phone:</th>
-        <td>{{ orderDetailData?.delivery_address.mobile }}</td>
-      </tr>
-      <tr>
-        <th>Address:</th>
-        <td>{{ orderDetailData?.delivery_address.address | titlecase}}</td>
-      </tr>
-    </table>
+    <!-- Billing and shipping addresses -->
+    <h5>Billing &amp; Shipping</h5>
+    <div class="address-grid">
+      <section class="address-card">
+        <div class="address-card-heading">
+          <mat-icon>local_shipping</mat-icon>
+          <h6>Shipping Address</h6>
+        </div>
+        <p class="address-name">{{ orderDetailData?.delivery_address?.name | titlecase }}</p>
+        <p class="address-location">{{ orderDetailData?.delivery_address?.address | titlecase }}</p>
+        <div class="address-contact" *ngIf="orderDetailData?.delivery_address?.mobile">
+          <mat-icon>phone</mat-icon>
+          <span>{{ orderDetailData?.delivery_address?.mobile }}</span>
+        </div>
+        <div class="address-contact" *ngIf="orderDetailData?.delivery_address?.email">
+          <mat-icon>email</mat-icon>
+          <span>{{ orderDetailData?.delivery_address?.email }}</span>
+        </div>
+      </section>
+
+      <section class="address-card">
+        <div class="address-card-heading">
+          <mat-icon>receipt_long</mat-icon>
+          <h6>Billing Address</h6>
+        </div>
+        <p class="address-name">
+          {{ (orderDetailData?.billing_address?.name || orderDetailData?.delivery_address?.name) | titlecase }}
+        </p>
+        <p class="address-location">
+          {{ (orderDetailData?.billing_address?.address || orderDetailData?.delivery_address?.address) | titlecase }}
+        </p>
+        <div class="address-contact"
+          *ngIf="orderDetailData?.billing_address?.mobile || orderDetailData?.delivery_address?.mobile">
+          <mat-icon>phone</mat-icon>
+          <span>{{ orderDetailData?.billing_address?.mobile || orderDetailData?.delivery_address?.mobile }}</span>
+        </div>
+        <div class="address-contact"
+          *ngIf="orderDetailData?.billing_address?.email || orderDetailData?.delivery_address?.email">
+          <mat-icon>email</mat-icon>
+          <span>{{ orderDetailData?.billing_address?.email || orderDetailData?.delivery_address?.email }}</span>
+        </div>
+        <p class="address-same-note" *ngIf="orderDetailData?.billing_address_same_as_shipping">
+          <mat-icon>info_outline</mat-icon>
+          Same as shipping address
+        </p>
+      </section>
+    </div>
 
     <!-- Order Items -->
     <h5>Order Items ({{ orderDetailData?.items.length }})</h5>
@@ -124,7 +151,10 @@
       <ng-container matColumnDef="image">
         <mat-header-cell *matHeaderCellDef> Image </mat-header-cell>
         <mat-cell *matCellDef="let item">
-          <img [src]="imageBaseUrl + item.image" alt="" class="product-image">
+          <img [src]="imageBaseUrl + item.image" [alt]="item.product_name" class="product-image image-zoom-trigger"
+            role="button" tabindex="0" (click)="openImagePreview(item.image)"
+            (keydown.enter)="openImagePreview(item.image)"
+            (keydown.space)="openImagePreview(item.image); $event.preventDefault()">
         </mat-cell>
       </ng-container>
 
@@ -202,7 +232,10 @@
       <mat-card *ngFor="let item of orderDetailData?.items" class="item-card">
         <div class="card-content">
           <div class="card-row image-row">
-            <img [src]="imageBaseUrl + item.image" alt="" class="product-image">
+            <img [src]="imageBaseUrl + item.image" [alt]="item.product_name" class="product-image image-zoom-trigger"
+              role="button" tabindex="0" (click)="openImagePreview(item.image)"
+              (keydown.enter)="openImagePreview(item.image)"
+              (keydown.space)="openImagePreview(item.image); $event.preventDefault()">
           </div>
 
           <div class="card-row ml-2">
@@ -303,3 +336,13 @@
     </div>
   </mat-card>
 </div>
+
+<ng-template #imagePreview let-data let-dialogRef="dialogRef">
+  <div mat-dialog-content class="image-preview-content">
+    <img [src]="data.imageUrl" alt="Full-size product" class="image-preview-image">
+    <button mat-icon-button class="image-preview-close" aria-label="Close image preview"
+      (click)="dialogRef.close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+</ng-template>

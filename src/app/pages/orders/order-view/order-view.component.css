@@ -33,6 +33,85 @@
   margin: 20px 0;
 }
 
+.address-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0 24px;
+}
+
+.address-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(31, 45, 61, 0.05);
+}
+
+.address-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: #15558a;
+}
+
+.address-card-heading mat-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #eaf3fb;
+}
+
+.address-card-heading h6 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.address-name {
+  margin: 0 0 6px;
+  font-weight: 600;
+  color: #202a35;
+}
+
+.address-location {
+  margin: 0 0 14px;
+  color: #56616d;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.address-contact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: #56616d;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.address-contact mat-icon,
+.address-same-note mat-icon {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+
+.address-same-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 0;
+  color: #66788a;
+  font-size: 12px;
+}
+
 .meta-table {
   width: 100%;
   border-collapse: collapse;
@@ -75,6 +154,50 @@
     border-radius: 8px;
     margin: 5px;
 
+}
+
+.image-zoom-trigger {
+  cursor: zoom-in;
+}
+
+.image-zoom-trigger:focus-visible {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
+.image-preview-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-height: 95vh;
+  margin: 0;
+  padding: 0;
+}
+
+.image-preview-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.image-preview-image {
+  display: block;
+  max-width: 95vw;
+  max-height: 95vh;
+  object-fit: contain;
+}
+
+::ng-deep .image-preview-dialog .mat-mdc-dialog-surface {
+  padding: 0;
+  overflow: hidden;
+  background: #000;
 }
 
 .product-name {
@@ -154,6 +277,10 @@
 
 /* Responsive Design */
 @media (max-width: 768px) {
+  .address-grid {
+    grid-template-columns: 1fr;
+  }
+
   .order-filter-container {
     flex-direction: column;
     align-items: stretch;

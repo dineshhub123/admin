@@ -9,36 +9,75 @@
     </div>
   </div>
 
-  <h2 class="title">TAX INVOICE</h2>
+  <h5 class="title">TAX INVOICE</h5>
 
-  <!-- Customer + Invoice Info -->
-  <div class="info-grid">
-    <div>
-      <h4>Billed To:</h4>
-      <p><strong>{{ data.delivery_address.name }}</strong></p>
-      <p>{{ data.delivery_address.address }}</p>
-      <p>📞 {{ data.delivery_address.mobile }}</p>
-      <p>📧 {{ data.delivery_address.email }}</p>
-    </div>
+  <!-- Billing and shipping addresses -->
+  <div class="address-grid">
+    <section class="address-card">
+      <div class="address-heading">
+        <mat-icon>receipt_long</mat-icon>
+        <div>
+          <h4>Billing Address</h4>
+          <p>Customer details</p>
+        </div>
+      </div>
+      <p class="address-name">
+        {{ (data?.billing_address?.name || data?.delivery_address?.name) | titlecase }}
+      </p>
+      <p class="address-location">
+        {{ data?.billing_address?.address || data?.delivery_address?.address }}
+      </p>
+      <p class="address-contact" *ngIf="data?.billing_address?.mobile || data?.delivery_address?.mobile">
+        <mat-icon>phone</mat-icon>
+        {{ data?.billing_address?.mobile || data?.delivery_address?.mobile }}
+      </p>
+      <p class="address-contact" *ngIf="data?.billing_address?.email || data?.delivery_address?.email">
+        <mat-icon>email</mat-icon>
+        {{ data?.billing_address?.email || data?.delivery_address?.email }}
+      </p>
+      <p class="address-same-note" *ngIf="data?.billing_address_same_as_shipping">
+        Same as shipping address
+      </p>
+    </section>
 
-    <div>
-      <p><strong>Invoice Date:</strong> {{ data.created_at | date:'yyyy-MM-dd' }}</p>
-      <p><strong>Payment Method:</strong> {{ data.payment_method }}</p>
-      <p><strong>Order ID:</strong> {{ data.order_id }}</p>
-      <p><strong>GSTIN:</strong> 23AAPCR4320N1Z4</p>
-      <p><strong>Place of Supply:</strong> Madhya Pradesh (23)</p>
-    </div>
+    <section class="address-card">
+      <div class="address-heading">
+        <mat-icon>local_shipping</mat-icon>
+        <div>
+          <h4>Shipping Address</h4>
+          <p>Delivery destination</p>
+        </div>
+      </div>
+      <p class="address-name">{{ data?.delivery_address?.name | titlecase }}</p>
+      <p class="address-location">{{ data?.delivery_address?.address }}</p>
+      <p class="address-contact" *ngIf="data?.delivery_address?.mobile">
+        <mat-icon>phone</mat-icon>
+        {{ data?.delivery_address?.mobile }}
+      </p>
+      <p class="address-contact" *ngIf="data?.delivery_address?.email">
+        <mat-icon>email</mat-icon>
+        {{ data?.delivery_address?.email }}
+      </p>
+    </section>
+  </div>
+
+  <div class="invoice-details">
+    <div><span>Invoice Date</span><strong>{{ data.created_at | date:'yyyy-MM-dd' }}</strong></div>
+    <div><span>Payment Method</span><strong>{{ data.payment_method || 'N/A' }}</strong></div>
+    <div><span>Order ID</span><strong>{{ data.order_id }}</strong></div>
+    <div><span>GSTIN</span><strong>23AAPCR4320N1Z4</strong></div>
+    <div><span>Place of Supply</span><strong>Madhya Pradesh (23)</strong></div>
   </div>
 
   <!-- Order Details -->
-  <h3 class="section-title">Order Details</h3>
+  <h5 class="section-title">Order Details</h5>
 
   <table class="order-table">
     <thead>
       <tr>
         <th>Item</th>
         <th>Product</th>
-        <th>Variant</th>
+        <th>Variant(Size)</th>
         <th>HSN</th>
         <th>GST %</th>
         <th>Qty</th>
@@ -135,7 +174,7 @@
 
   <!-- Footer -->
   <div class="footer">
-    <h4>RURALX STORE</h4>
+    <h5>RURALX STORE</h5>
     <p>
       Ward No.09 Nirmal Nagar, Railway Station Road,<br>
       Waraseoni, Dist Balaghat, Madhya Pradesh, India - 481331

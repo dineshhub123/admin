@@ -8,7 +8,7 @@
   <div class="label-body">
     <div class="address">
       <h4 class="name">Delivery Address:</h4>
-      <p>{{data?.delivery_address?.name }}</p>
+      <p>{{ data?.delivery_address?.name | titlecase }}</p>
       <p>{{ data?.delivery_address?.address }}</p>
       <p>📞 {{ data?.delivery_address?.mobile }}</p>
       <p>📧 {{ data?.delivery_address?.email }}</p>
