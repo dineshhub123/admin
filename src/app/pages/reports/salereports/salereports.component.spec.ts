@@ -1,4 +1,7 @@
+import { CommonModule } from '@angular/common';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormsModule } from '@angular/forms';
 
 import { SalereportsComponent } from './salereports.component';
 
@@ -8,7 +11,9 @@ describe('SalereportsComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [SalereportsComponent]
+      declarations: [SalereportsComponent],
+      imports: [CommonModule, FormsModule],
+      schemas: [NO_ERRORS_SCHEMA]
     });
     fixture = TestBed.createComponent(SalereportsComponent);
     component = fixture.componentInstance;
@@ -17,5 +22,71 @@ describe('SalereportsComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('filters dummy products by a custom date range', () => {
+    component.selectRange('Custom Range');
+    component.startDate = '2026-12-02';
+    component.endDate = '2026-12-04';
+    component.applyFilters();
+
+    expect(component.filteredProducts.map(row => row.id)).toEqual([
+      'product_007',
+      'product_008',
+      'product_009'
+    ]);
+  });
+
+  it('updates chart labels and report columns when selecting periods and tabs', () => {
+    component.selectRange('Today');
+    expect(component.trendLabels).toEqual(['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '23:00']);
+    component.selectRange('Yesterday');
+    expect(component.trendLabels).toEqual(['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '23:00']);
+
+    component.selectRange('This Month');
+    component.selectedReport = 'Category Margin';
+
+    expect(component.trendLabels).toEqual(['01 Dec', '05 Dec', '10 Dec', '15 Dec', '20 Dec', '25 Dec', '30 Dec']);
+    expect(component.reportHeaders[1]).toBe('Category');
+    expect(component.reportRows.map(row => row[1])).toEqual(['Clothing', 'Footwear']);
+  });
+
+  it('paginates report rows and resets to the first page when the report changes', () => {
+    expect(component.pagedReportRows.length).toBe(5);
+    component.nextPage();
+    expect(component.currentPage).toBe(2);
+    expect(component.pageStart).toBe(6);
+    expect(component.pagedReportRows.length).toBe(2);
+
+    component.selectReport('Category Margin');
+    expect(component.currentPage).toBe(1);
+    expect(component.pageEnd).toBe(2);
+  });
+
+  it('paginates wholesale purchase records without changing their totals', () => {
+    expect(component.filteredDetailedPurchases.length).toBe(10);
+    expect(component.pagedDetailedPurchases.length).toBe(5);
+    expect(component.detailedTotalPages).toBe(2);
+
+    component.nextDetailedPage();
+
+    expect(component.detailedCurrentPage).toBe(2);
+    expect(component.pagedDetailedPurchases.length).toBe(5);
+    expect(component.detailedPurchaseTotal).toBe(156400);
+    expect(component.detailedProductTotal).toBe(38);
+  });
+
+  it('paginates the supplier summary and keeps its totals consistent', () => {
+    expect(component.filteredSuppliers.length).toBe(10);
+    expect(component.pagedSuppliers.length).toBe(5);
+    expect(component.supplierTotalPages).toBe(2);
+    expect(component.supplierPurchaseTotal).toBe(156400);
+    expect(component.supplierQuantityTotal).toBe(278);
+    expect(component.supplierProductTotal).toBe(38);
+
+    component.nextSupplierPage();
+
+    expect(component.supplierCurrentPage).toBe(2);
+    expect(component.supplierPageStart).toBe(6);
   });
 });

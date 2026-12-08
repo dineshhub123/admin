@@ -1,40 +1,189 @@
-<div class="sales-dashboard">
+<div class="profit-page">
+  <main class="profit-main">
+    <header class="profit-header">
+      <div class="header-title">
+        <mat-icon class="title-icon">bar_chart</mat-icon>
+        <div>
+          <h1>Profit, Margin &amp; Purchase Analysis</h1>
+          <p>Sales, Purchase, Stock and Margin Report (Auto Updated)</p>
+        </div>
+      </div>
+    </header>
 
-  <h2>Sales Dashboard</h2>
+    <section class="profit-content">
+      <div class="filter-row">
+        <div class="range-tabs">
+          <button *ngFor="let range of rangeOptions" [class.selected]="selectedRange === range" (click)="selectRange(range)">{{ range }}</button>
+        </div>
+        <div class="date-box">
+          <mat-icon>calendar_today</mat-icon>
+          <input type="date" aria-label="Start date" [(ngModel)]="startDate" [max]="endDate" [disabled]="selectedRange !== 'Custom Range'">
+          <span class="date-separator">–</span>
+          <input type="date" aria-label="End date" [(ngModel)]="endDate" [min]="startDate" [max]="todayDate" [disabled]="selectedRange !== 'Custom Range'">
+        </div>
+        <select aria-label="Store" [(ngModel)]="selectedStore">
+          <option *ngFor="let store of storeOptions" [value]="store">{{ store }}</option>
+        </select>
+        <select aria-label="Category" [(ngModel)]="selectedCategory">
+          <option *ngFor="let category of categoryOptions" [value]="category">{{ category }}</option>
+        </select>
+        <button class="apply" aria-label="Apply selected filters" (click)="applyFilters()">
+          <svg class="apply-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+          <span>Apply</span>
+        </button>
+      </div>
+      <p class="filter-error" *ngIf="filterError">{{ filterError }}</p>
 
-  <!-- Summary Cards Grid -->
-  <div class="cards-grid">
-    <div class="card">
-      <h3>Daily Sales</h3>
-      <p>{{ dailySales | currency }}</p>
-    </div>
-    <div class="card">
-      <h3>Weekly Sales</h3>
-      <p>{{ weeklySales | currency }}</p>
-    </div>
-    <div class="card">
-      <h3>Monthly Sales</h3>
-      <p>{{ monthlySales | currency }}</p>
-    </div>
-    <div class="card">
-      <h3>Orders</h3>
-      <p>{{ totalOrders }}</p>
-    </div>
-    <div class="card">
-      <h3>New Customers</h3>
-      <p>{{ newCustomers }}</p>
-    </div>
-    <div class="card">
-      <h3>Returned Items</h3>
-      <p>{{ returnedItems }}</p>
-    </div>
-  </div>
+      <div class="summary-grid">
+        <article class="summary-card"><div class="summary-name"><mat-icon class="blue">shopping_cart</mat-icon><span>Total Orders</span></div><strong>{{ summary.orders | number }}</strong></article>
+        <article class="summary-card"><div class="summary-name"><mat-icon class="purple">inventory_2</mat-icon><span>Items Sold</span></div><strong>{{ summary.items | number }}</strong></article>
+        <article class="summary-card"><div class="summary-name"><mat-icon class="green">payments</mat-icon><span>Purchase Value</span></div><strong>₹{{ summary.purchase | number:'1.0-0' }}</strong></article>
+        <article class="summary-card"><div class="summary-name"><mat-icon class="cyan">sell</mat-icon><span>Sales Value</span></div><strong>₹{{ summary.sales | number:'1.0-0' }}</strong></article>
+        <article class="summary-card"><div class="summary-name"><mat-icon class="orange">moving</mat-icon><span>Total Margin (Profit)</span></div><strong class="profit">₹{{ summary.margin | number:'1.0-0' }}</strong></article>
+        <article class="summary-card"><div class="summary-name"><mat-icon class="lime">percent</mat-icon><span>Margin %</span></div><strong>{{ summary.marginPercent | number:'1.2-2' }}%</strong></article>
+      </div>
 
-  <!-- ECharts Graphs -->
-  <div class="charts-grid">
-    <div class="chart-container" echarts [options]="dailyChartOptions"></div>
-    <div class="chart-container" echarts [options]="weeklyChartOptions"></div>
-    <div class="chart-container" echarts [options]="monthlyChartOptions"></div>
-  </div>
+      <div class="analytics-grid">
+        <article class="panel trend-panel">
+          <h3>Sales vs Purchase Trend</h3>
+          <div class="legend">
+            <button [class.disabled]="!showSales" [attr.aria-pressed]="showSales" (click)="toggleSeries('sales')"><i class="blue-dot"></i>Sales Value</button>
+            <button [class.disabled]="!showPurchase" [attr.aria-pressed]="showPurchase" (click)="toggleSeries('purchase')"><i class="orange-dot"></i>Purchase Value</button>
+            <button [class.disabled]="!showMargin" [attr.aria-pressed]="showMargin" (click)="toggleSeries('margin')"><i class="green-dot"></i>Margin (Profit)</button>
+          </div>
+          <div class="trend-chart">
+            <div class="y-axis"><span *ngFor="let label of yAxisLabels">{{ label }}</span></div>
+            <svg viewBox="0 0 410 176" preserveAspectRatio="none" aria-label="Sales and purchase trend">
+              <g class="grid-lines"><line x1="0" y1="14" x2="410" y2="14"/><line x1="0" y1="46" x2="410" y2="46"/><line x1="0" y1="78" x2="410" y2="78"/><line x1="0" y1="110" x2="410" y2="110"/><line x1="0" y1="142" x2="410" y2="142"/></g>
+              <g class="bars" *ngIf="showMargin"><rect *ngFor="let bar of chartBars" [attr.x]="bar.x" [attr.y]="bar.y" width="35" [attr.height]="bar.height"/></g>
+              <polyline *ngIf="showPurchase" class="purchase-line" [attr.points]="purchasePolyline"/>
+              <polyline *ngIf="showSales" class="sales-line" [attr.points]="salesPolyline"/>
+              <g class="points" *ngIf="showSales"><circle *ngFor="let p of salesPoints" [attr.cx]="p.x" [attr.cy]="p.y" r="4"/></g>
+              <g class="purchase-points" *ngIf="showPurchase"><circle *ngFor="let p of purchasePoints" [attr.cx]="p.x" [attr.cy]="p.y" r="4"/></g>
+            </svg>
+            <div class="x-axis"><span *ngFor="let label of trendLabels">{{ label }}</span></div>
+          </div>
+        </article>
 
+        <article class="panel margin-panel">
+          <h3>Overall Margin</h3>
+          <div class="donut-wrap">
+            <div class="donut" [style.background]="marginDonutStyle"><div><strong>Margin</strong><b>₹{{ summary.margin | number:'1.0-0' }}</b><span>({{ summary.marginPercent | number:'1.2-2' }}%)</span></div></div>
+            <div class="donut-legend">
+              <div><i class="sales-square"></i><span>Sales Value</span><strong>₹{{ summary.sales | number:'1.0-0' }}</strong></div>
+              <div><i class="purchase-square"></i><span>Purchase Value</span><strong>₹{{ summary.purchase | number:'1.0-0' }}</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel supplier-panel">
+          <h3><mat-icon>storefront</mat-icon>Wholesale (Supplier) Purchase Summary</h3>
+          <div class="supplier-table-scroll">
+            <table class="small-table">
+              <thead><tr><th>Wholesale / Supplier</th><th>Purchase Value (₹)</th><th>Qty (Units)</th><th>Products</th></tr></thead>
+              <tbody>
+                <tr *ngFor="let supplier of pagedSuppliers"><td>{{ supplier.name }}</td><td class="green-text">₹{{ supplier.purchaseValue | number:'1.0-0' }}</td><td>{{ supplier.quantity }}</td><td>{{ supplier.products }}</td></tr>
+                <tr *ngIf="!filteredSuppliers.length"><td class="empty-row" colspan="4">No suppliers for these filters.</td></tr>
+              </tbody>
+              <tfoot><tr><td>Total</td><td>₹{{ supplierPurchaseTotal | number:'1.0-0' }}</td><td>{{ supplierQuantityTotal }}</td><td>{{ supplierProductTotal }}</td></tr></tfoot>
+            </table>
+          </div>
+          <div class="pagination supplier-pagination">
+            <span class="page-range">Showing {{ supplierPageStart }}–{{ supplierPageEnd }} of {{ filteredSuppliers.length }}</span>
+            <label class="page-size">Rows
+              <select [(ngModel)]="supplierPageSize" (ngModelChange)="supplierCurrentPage = 1" aria-label="Supplier rows per page">
+                <option *ngFor="let size of supplierPageSizeOptions" [ngValue]="size">{{ size }}</option>
+              </select>
+            </label>
+            <button type="button" aria-label="Previous supplier page" [disabled]="supplierCurrentPage === 1" (click)="previousSupplierPage()"><mat-icon>chevron_left</mat-icon></button>
+            <label class="page-select">Page
+              <select [(ngModel)]="supplierCurrentPage" aria-label="Select supplier page">
+                <option *ngFor="let page of supplierPageOptions" [ngValue]="page">{{ page }}</option>
+              </select>
+              <span>/ {{ supplierTotalPages }}</span>
+            </label>
+            <button type="button" aria-label="Next supplier page" [disabled]="supplierCurrentPage >= supplierTotalPages" (click)="nextSupplierPage()"><mat-icon>chevron_right</mat-icon></button>
+          </div>
+        </article>
+      </div>
+
+      <div class="table-toolbar">
+        <div class="table-tabs">
+          <button *ngFor="let report of reportOptions" [class.selected]="selectedReport === report" (click)="selectReport(report)">{{ report }}</button>
+        </div>
+        <button class="export" (click)="exportReport()"><mat-icon>download</mat-icon><span>Export CSV</span></button>
+      </div>
+
+      <div class="bottom-grid">
+        <article class="panel product-table-panel">
+          <div class="table-scroll">
+            <table class="product-table">
+              <thead><tr><th *ngFor="let header of reportHeaders">{{ header }}</th></tr></thead>
+              <tbody>
+                <tr *ngFor="let row of pagedReportRows"><td *ngFor="let cell of row; let columnIndex = index" [class.green-text]="selectedReport === 'Wholesale Wise Purchase' ? columnIndex === 2 : columnIndex >= row.length - 2 && columnIndex > 0">{{ cell }}</td></tr>
+                <tr *ngIf="!reportRows.length"><td class="empty-row" [attr.colspan]="reportHeaders.length">No data for these filters.</td></tr>
+              </tbody>
+              <tfoot><tr><td *ngFor="let cell of reportFooter">{{ cell }}</td></tr></tfoot>
+            </table>
+          </div>
+          <div class="pagination">
+            <span class="page-range">Showing {{ pageStart }}–{{ pageEnd }} of {{ reportRows.length }}</span>
+            <label class="page-size">Rows
+              <select [(ngModel)]="pageSize" (ngModelChange)="currentPage = 1" aria-label="Rows per page">
+                <option *ngFor="let size of pageSizeOptions" [ngValue]="size">{{ size }}</option>
+              </select>
+            </label>
+            <button type="button" aria-label="Previous page" [disabled]="currentPage === 1" (click)="previousPage()"><mat-icon>chevron_left</mat-icon></button>
+            <label class="page-select">Page
+              <select [(ngModel)]="currentPage" aria-label="Select page">
+                <option *ngFor="let page of pageOptions" [ngValue]="page">{{ page }}</option>
+              </select>
+              <span>/ {{ totalPages }}</span>
+            </label>
+            <button type="button" aria-label="Next page" [disabled]="currentPage >= totalPages" (click)="nextPage()"><mat-icon>chevron_right</mat-icon></button>
+          </div>
+        </article>
+
+        <article class="panel detailed-panel">
+          <h3><mat-icon>local_shipping</mat-icon>Purchase from Wholesale (Detailed)</h3>
+          <div class="detailed-table-scroll">
+            <table class="detailed-table">
+              <colgroup>
+                <col class="detail-number-column">
+                <col class="detail-supplier-column">
+                <col class="detail-value-column">
+                <col class="detail-products-column">
+                <col class="detail-date-column">
+              </colgroup>
+              <thead><tr><th>#</th><th>Wholesale / Supplier</th><th>Purchase Value (₹)</th><th>Products</th><th>Last Purchase</th></tr></thead>
+              <tbody>
+                <tr *ngFor="let purchase of pagedDetailedPurchases; let i = index"><td>{{ detailedPageStart + i }}</td><td>{{ purchase.name }}</td><td class="green-text">₹{{ purchase.purchaseValue | number:'1.0-0' }}</td><td>{{ purchase.products }}</td><td>{{ purchase.lastPurchase }}</td></tr>
+                <tr *ngIf="!filteredDetailedPurchases.length"><td class="empty-row" colspan="5">No purchases for these filters.</td></tr>
+              </tbody>
+              <tfoot><tr><td colspan="2">Total</td><td>₹{{ detailedPurchaseTotal | number:'1.0-0' }}</td><td>{{ detailedProductTotal }}</td><td></td></tr></tfoot>
+            </table>
+          </div>
+          <div class="pagination detailed-pagination">
+            <span class="page-range">Showing {{ detailedPageStart }}–{{ detailedPageEnd }} of {{ filteredDetailedPurchases.length }}</span>
+            <label class="page-size">Rows
+              <select [(ngModel)]="detailedPageSize" (ngModelChange)="detailedCurrentPage = 1" aria-label="Detailed rows per page">
+                <option *ngFor="let size of detailedPageSizeOptions" [ngValue]="size">{{ size }}</option>
+              </select>
+            </label>
+            <button type="button" aria-label="Previous detailed purchases page" [disabled]="detailedCurrentPage === 1" (click)="previousDetailedPage()"><mat-icon>chevron_left</mat-icon></button>
+            <label class="page-select">Page
+              <select [(ngModel)]="detailedCurrentPage" aria-label="Select detailed purchases page">
+                <option *ngFor="let page of detailedPageOptions" [ngValue]="page">{{ page }}</option>
+              </select>
+              <span>/ {{ detailedTotalPages }}</span>
+            </label>
+            <button type="button" aria-label="Next detailed purchases page" [disabled]="detailedCurrentPage >= detailedTotalPages" (click)="nextDetailedPage()"><mat-icon>chevron_right</mat-icon></button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
 </div>

@@ -45,6 +45,7 @@ const routes: Routes = [
   { path: 'customer-reviews', component: CustomersComponent, canActivate: [AuthGuard] },
   { path: 'customers/edit/:id', component: EditCustomerDialogComponent, canActivate: [AuthGuard] },
   { path: 'salesreport', component: SalereportsComponent, canActivate: [AuthGuard] },
+  { path: 'profit-margin', component: SalereportsComponent, canActivate: [AuthGuard] },
   { path: 'settings/stores', component: StoreListComponent, canActivate: [AuthGuard] },
   { path: 'settings/stores/add', component: StoreFormComponent, canActivate: [AuthGuard] },
   { path: 'settings/stores/edit/:id', component: StoreFormComponent, canActivate: [AuthGuard] },
