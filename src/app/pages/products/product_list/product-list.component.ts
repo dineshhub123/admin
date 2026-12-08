@@ -1,7 +1,7 @@
-import { Component, TemplateRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, TemplateRef, ViewChild } from '@angular/core';
 import { ApiService } from 'src/app/api.service';
 import { MatPaginator } from '@angular/material/paginator';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatTable, MatTableDataSource } from '@angular/material/table';
 import { MatDialog } from '@angular/material/dialog';
 import { ProductEditDialogComponent } from '../product-edit-dialog/product-edit-dialog.component';
 import { environment } from 'src/environments/environment';
@@ -15,6 +15,8 @@ export class ProductListComponent {
   imageBaseUrl = environment.imageBaseUrl;
   dataSource = new MatTableDataSource<any>();
   @ViewChild(MatPaginator) paginator!: MatPaginator;
+  @ViewChild(MatTable) table!: MatTable<any>;
+  @ViewChild('tableContainer') tableContainer!: ElementRef<HTMLDivElement>;
   @ViewChild('imagePreview') imagePreview!: TemplateRef<unknown>;
   products: any[] = [];
   isLoading: boolean = false;
@@ -57,6 +59,7 @@ export class ProductListComponent {
     this.dataSource.filterPredicate = (data: any, filter: string) => {
       const parsed = JSON.parse(filter);
       const search = parsed.search.toLowerCase();
+      const shelfCode = String(data.shelf_code ?? '').trim().toLowerCase();
       const subCategorySearch = parsed.subCategorySearch.toLowerCase();
       const stock = String(parsed.stock || '').toLowerCase();
       const stockTotal = Number(data.stockTotal) || 0;
@@ -64,13 +67,17 @@ export class ProductListComponent {
         .map((entry: any) => Number(entry.quantity) || 0);
       const hasSizeStocks = sizeStocks.length > 0;
       // Search filter
-      const matchesSearch =
-        !search ||
-        data.product_id?.toLowerCase().includes(search) ||
-        data.product_name?.toLowerCase().includes(search) ||
-        data.main_category?.toLowerCase().includes(search) ||
-        data.category?.toLowerCase().includes(search) ||
-        data.sub_category?.toLowerCase().includes(search);
+      const matchesShelfCode =
+        shelfCode === search || shelfCode.startsWith(`${search}-`);
+      const matchesSearch = /^[a-z]$/.test(search)
+        ? shelfCode.startsWith(search)
+        : !search ||
+          data.product_id?.toLowerCase().includes(search) ||
+          data.product_name?.toLowerCase().includes(search) ||
+          matchesShelfCode ||
+          data.main_category?.toLowerCase().includes(search) ||
+          data.category?.toLowerCase().includes(search) ||
+          data.sub_category?.toLowerCase().includes(search);
 
       const matchesSubCategory =
         !subCategorySearch ||
@@ -216,6 +223,14 @@ export class ProductListComponent {
       stock: this.selectedStock || ''
     };
     this.dataSource.filter = JSON.stringify(filter);
+    this.paginator.firstPage();
+
+    const tableContainer = this.tableContainer.nativeElement;
+    requestAnimationFrame(() => {
+      tableContainer.scrollLeft = 0;
+      tableContainer.scrollTop = 0;
+      this.table?.updateStickyColumnStyles();
+    });
   }
 
   resetFilter() {
@@ -250,4 +265,5 @@ export class ProductListComponent {
       default: return 'rack-default';
     }
   }
+
 }

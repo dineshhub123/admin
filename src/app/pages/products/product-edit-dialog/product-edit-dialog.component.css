@@ -103,24 +103,28 @@ font-size: 18px;
 
 .size-stock-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 8px 12px;
 }
 
 .size-stock-item {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
 }
 
 .size-stock-item mat-form-field {
-  width: 82px;
+  min-width: 0;
+  flex: 1;
+  width: auto;
   margin-bottom: 0;
 }
 
-.size-name {
-  color: #34495e;
-  font-size: 13px;
-  font-weight: 600;
+.size-stock-item .size-name-field {
+  flex: 1.2;
+}
+
+.size-stock-item .stock-field {
+  flex: 1;
+  max-width: 100px;
 }

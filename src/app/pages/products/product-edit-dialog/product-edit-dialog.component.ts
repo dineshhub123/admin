@@ -57,7 +57,8 @@ export class ProductEditDialogComponent {
 
     stocks.forEach((stock, size) => {
       this.sizeStocks.push(this.fb.group({
-        size: [size],
+        original_size: [size],
+        size: [size, [Validators.required, Validators.pattern(/\S/)]],
         stock: [stock, [Validators.required, Validators.min(0)]]
       }));
     });
@@ -89,7 +90,8 @@ export class ProductEditDialogComponent {
     formData.append('stock', String(totalStock));
     if (sizes.length) {
       const sizePayload = sizes.map((sizeStock: any) => ({
-        size: sizeStock.size,
+        original_size: String(sizeStock.original_size).trim(),
+        size: String(sizeStock.size).trim(),
         stock: Number(sizeStock.stock) || 0
       }));
       formData.append('sizes', JSON.stringify(sizePayload));
