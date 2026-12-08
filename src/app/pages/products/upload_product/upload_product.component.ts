@@ -284,7 +284,7 @@ export class UploadComponent implements OnInit {
   private groupBulkProducts(rows: Array<Record<string, string>>): any[] {
     const groups = new Map<string, any>();
     const productFields = [
-      'product_name', 'product_mrp_price', 'product_price', 'product_discount',
+      'product_name', 'product_mrp_price', 'product_price', 'purchase_price', 'product_discount',
       'hsn_code', 'gst_rate', 'category', 'shelf_code', 'age_group', 'subcategory', 'product_description'
     ];
 
@@ -312,6 +312,7 @@ export class UploadComponent implements OnInit {
 
     formData.append('p_name', product.product_name);
     formData.append('p_price', product.product_price);
+    formData.append('purchase_price', product.purchase_price || '0');
     formData.append('p_mrp', product.product_mrp_price);
     formData.append('p_discount', product.product_discount);
     formData.append('main_category', product.main_category || '');
@@ -340,6 +341,7 @@ export class UploadComponent implements OnInit {
       'product_name',
       'product_mrp_price',
       'product_price',
+      'purchase_price',
       'product_discount',
       'hsn_code',
       'gst_rate',
@@ -358,6 +360,7 @@ export class UploadComponent implements OnInit {
         'Girls Floral Dress',
         '1999',
         '1499',
+        '800',
         '500',
         '62044300',
         '5',
@@ -409,6 +412,7 @@ export class UploadComponent implements OnInit {
       p_mrp: [''],
       p_description: [''],
       p_price: [0],
+      purchase_price: [0],
       p_discount: [0],
       main_category: [''],
       p_category: [''],
@@ -545,6 +549,7 @@ async onSelectFile(event: any, index: number): Promise<void> {
     // Add product main info
     formData.append('p_name', this.productForm.get('p_name')?.value);
     formData.append('p_price', this.productForm.get('p_price')?.value);
+    formData.append('purchase_price', this.productForm.get('purchase_price')?.value ?? 0);
     formData.append('p_mrp', this.productForm.get('p_mrp')?.value);
     formData.append('p_discount', this.productForm.get('p_discount')?.value);
     formData.append('main_category', this.productForm.get('main_category')?.value);

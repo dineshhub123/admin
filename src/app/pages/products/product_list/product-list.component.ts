@@ -27,8 +27,10 @@ export class ProductListComponent {
     'images',
     'product_name',
     'shelf_code',
+    'main_category',
     'category',
     'sub_category',
+    'purchase_price',
     'product_price',
     'stock',
     'color',
@@ -66,6 +68,7 @@ export class ProductListComponent {
         !search ||
         data.product_id?.toLowerCase().includes(search) ||
         data.product_name?.toLowerCase().includes(search) ||
+        data.main_category?.toLowerCase().includes(search) ||
         data.category?.toLowerCase().includes(search) ||
         data.sub_category?.toLowerCase().includes(search);
 
@@ -158,8 +161,10 @@ export class ProductListComponent {
             return {
               product_id: product.product_id,
               product_name: product.product_name,
+              main_category: product.main_category,
               category: product.category,
               sub_category: product.sub_category ?? product.subcategory ?? product.p_subcategory,
+              purchase_price: product.purchase_price,
               product_price: product.product_price,
               product_mrp_price: product.product_mrp_price ?? product.p_mrp ?? '',
               product_discount: product.product_discount ?? product.p_discount ?? '',
