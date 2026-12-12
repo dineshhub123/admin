@@ -4,30 +4,45 @@
 
 .page-heading {
   align-items: center;
+  background: linear-gradient(120deg, #f8fbff, #edf5ff);
+  border: 1px solid #dbeafe;
+  border-left: 4px solid #fbbf24;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(15, 60, 105, 0.08);
   display: flex;
+  gap: 16px;
   justify-content: space-between;
   margin-bottom: 20px;
+  padding: 14px 16px;
 }
 
 .page-heading h1 {
+  color: #083b68;
   font-size: 24px;
+  font-weight: 700;
   margin: 0;
 }
 
 .page-heading p {
-  color: #64748b;
-  margin: 4px 0 0;
+  color: #526b87;
+  font-weight: 500;
+  margin: 6px 0 0;
 }
 
 .user-search {
   align-items: center;
   background: #fff;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
   display: flex;
   gap: 8px;
   padding: 8px 10px;
   width: min(320px, 100%);
+}
+
+.user-search:focus-within {
+  border-color: #0b67a5;
+  box-shadow: 0 0 0 3px rgba(11, 103, 165, 0.14);
 }
 
 .user-search mat-icon {
@@ -39,54 +54,142 @@
 
 .user-search input {
   border: 0;
-  font-size: 12px;
+  font-size: 13px;
   min-width: 0;
   outline: 0;
   width: 100%;
 }
 
+.page-heading button {
+  border-radius: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .table-container {
+  background: #fff;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(15, 60, 105, 0.1);
   margin-top: 16px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .users-table {
-  font-size: 12px;
-  min-width: 900px;
+  color: #334155;
+  font-size: 13px;
+  border-collapse: collapse;
+  min-width: 1220px;
+  table-layout: fixed;
   width: 100%;
 }
 
+.serial-column {
+  width: 60px;
+}
+
+.id-column {
+  width: 65px;
+}
+
+.name-column {
+  width: 135px;
+}
+
+.email-column {
+  width: 220px;
+}
+
+.phone-column {
+  width: 140px;
+}
+
+.pincode-column {
+  width: 95px;
+}
+
+.address-column {
+  width: 245px;
+}
+
+.status-column {
+  width: 100px;
+}
+
 .users-table th {
-  background: #0a4984;
+  background: linear-gradient(110deg, #083b68, #0b67a5);
   color: #fff;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .users-table td,
 .users-table th {
   padding: 12px 16px;
+  text-align: left;
+}
+
+.users-table thead tr {
+  border-bottom: 3px solid #fbbf24;
+}
+
+.users-table tbody tr {
+  border-bottom: 1px solid #e2e8f0;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.users-table .address-column {
+  overflow-wrap: anywhere;
+}
+
+.address-value {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
 }
 
 .users-table tbody tr:nth-child(even) {
-  background-color: #f3f4f6;
+  background-color: #f0f7ff;
+}
+
+.users-table tbody tr:hover {
+  background-color: #dbeafe;
+  box-shadow: inset 4px 0 #f59e0b;
+}
+
+.users-table tbody td:first-child,
+.users-table tbody td:nth-child(2) {
+  color: #0a4984;
+  font-weight: 600;
+}
+
+.users-table tbody td:nth-child(3) {
+  color: #1e293b;
+  font-weight: 600;
 }
 
 .users-table .registered-column {
-  min-width: 140px;
+  width: 160px;
   white-space: nowrap;
 }
 
 .status {
-  background: #e8f5e9;
-  border-radius: 12px;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  border-radius: 999px;
   color: #2e7d32;
   display: inline-block;
+  font-weight: 600;
   padding: 3px 10px;
 }
 
 .status.deleted {
-  background: #ffebee;
+  background: #fee2e2;
+  border-color: #fca5a5;
   color: #c62828;
 }
 

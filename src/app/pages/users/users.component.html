@@ -13,7 +13,7 @@
         [(ngModel)]="searchTerm"
         (ngModelChange)="onSearchChange()">
     </label>
-    <button mat-stroked-button color="primary" (click)="loadUsers()" [disabled]="loading">
+    <button mat-flat-button color="primary" (click)="loadUsers()" [disabled]="loading">
       <mat-icon>refresh</mat-icon>
       Refresh
     </button>
@@ -31,6 +31,17 @@
 
   <div class="table-container" *ngIf="!errorMessage">
     <table class="users-table">
+      <colgroup>
+        <col class="serial-column">
+        <col class="id-column">
+        <col class="name-column">
+        <col class="email-column">
+        <col class="phone-column">
+        <col class="pincode-column">
+        <col class="address-column">
+        <col class="registered-column">
+        <col class="status-column">
+      </colgroup>
       <thead>
         <tr>
           <th>S.No.</th>
@@ -54,7 +65,11 @@
           <td>{{ user.user_email || '—' }}</td>
           <td>{{ user.user_phone || '—' }}</td>
           <td>{{ user.user_pincode ?? '—' }}</td>
-          <td>{{ formatAddress(user) || '—' }}</td>
+          <td class="address-column">
+            <span class="address-value" [title]="formatAddress(user) || '—'">
+              {{ formatAddress(user) || '—' }}
+            </span>
+          </td>
           <td class="registered-column">
           {{ user.registration_date ? (user.registration_date | date:'mediumDate') : '—' }}
           </td>
