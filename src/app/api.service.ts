@@ -5,6 +5,35 @@ import { Observable } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 import { environment } from '../environments/environment';
 
+export interface AdminUser {
+  id: number;
+  user_first_name: string | null;
+  user_last_name: string | null;
+  user_email: string | null;
+  user_phone: string | null;
+  user_pincode: string | number | null;
+  house_no: string | null;
+  street_area: string | null;
+  post_office: string | null;
+  landmark: string | null;
+  tehsil: string | null;
+  district: string | null;
+  state: string | null;
+  country: string | null;
+  registration_date: string | null;
+  is_deleted: number;
+}
+
+export interface AdminUsersResponse {
+  success: boolean;
+  message: string;
+  total_users: number;
+  current_page: number;
+  limit: number;
+  total_pages: number;
+  users: AdminUser[];
+}
+
 
 @Injectable({
   providedIn: 'root'
@@ -62,6 +91,7 @@ export class ApiService {
   apiGetPincodeUrl = environment.getPincodeApiUrl
   apiUpdatePincodeUrl = environment.updatePincodeApiUrl
   apiDeletePincodeUrl = environment.deletePincodeApiUrl
+  apiGetAllUsersUrl = environment.getAllUsersApiUrl
 
 
   constructor(private http: HttpClient, private router: Router) { }
@@ -96,6 +126,12 @@ export class ApiService {
   }
   getAdminLoginDetailsData(object: any): Observable<any> {
     return this.http.post(this.getAdminLoginURL, object).pipe(map((res: any) => res));
+  }
+  getAllUsers(page: number, limit: number): Observable<AdminUsersResponse> {
+    const params = new HttpParams()
+      .set('page', page.toString())
+      .set('limit', limit.toString());
+    return this.http.get<AdminUsersResponse>(this.apiGetAllUsersUrl, { params });
   }
   searchData(object: any): Observable<any> {
     return this.http.post(this.apiSearchURL, object).pipe(map((res: any) => res));

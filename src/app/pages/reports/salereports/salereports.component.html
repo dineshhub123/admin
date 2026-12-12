@@ -114,7 +114,11 @@
         <div class="table-tabs">
           <button *ngFor="let report of reportOptions" [class.selected]="selectedReport === report" (click)="selectReport(report)">{{ report }}</button>
         </div>
-        <button class="export" (click)="exportReport()"><mat-icon>download</mat-icon><span>Export CSV</span></button>
+        <span class="print-report-title">{{ selectedReport }}</span>
+        <div class="table-actions">
+          <button type="button" class="print" (click)="printReport()"><mat-icon>print</mat-icon><span>Print</span></button>
+          <button type="button" class="export" (click)="exportReport()"><mat-icon>download</mat-icon><span>Export CSV</span></button>
+        </div>
       </div>
 
       <div class="bottom-grid">

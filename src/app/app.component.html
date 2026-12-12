@@ -138,7 +138,7 @@
           </mat-action-list>
         </mat-expansion-panel>
 
-        <mat-expansion-panel *ngIf="role === 'SUPER_ADMIN'">
+        <mat-expansion-panel>
           <mat-expansion-panel-header>
             <mat-panel-title>
               <mat-icon>bar_chart</mat-icon>
@@ -177,6 +177,9 @@
           <mat-action-list>
             <a mat-list-item routerLink="/signup" routerLinkActive="active-link"(click)="sidenav.toggle()">
               <mat-icon matListIcon>person</mat-icon> Register User
+            </a>
+            <a mat-list-item routerLink="/users" routerLinkActive="active-link"(click)="sidenav.toggle()">
+              <mat-icon matListIcon>people</mat-icon> All Users
             </a>
           </mat-action-list>
         </mat-expansion-panel> 

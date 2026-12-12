@@ -89,3 +89,64 @@ padding:20px 24px;
 border-top:1px solid #eee;
 
 }
+
+.dialog-title h3 {
+  line-height: 1.2;
+}
+
+.dialog-title p {
+  line-height: 1.4;
+}
+
+mat-dialog-actions {
+  display: flex;
+  gap: 8px;
+}
+
+mat-dialog-actions button {
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .dialog-title {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 8px;
+    padding: 0;
+  }
+
+  .dialog-title h3 {
+    font-size: 22px;
+  }
+
+  .dialog-title p {
+    font-size: 14px;
+  }
+
+  .title-icon {
+    flex: 0 0 44px;
+    height: 44px;
+    width: 44px;
+  }
+
+  .title-icon mat-icon {
+    font-size: 30px;
+    height: 30px;
+    width: 30px;
+  }
+
+  .full-width {
+    margin-top: 10px;
+  }
+
+  mat-dialog-content {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  mat-dialog-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    padding: 12px 0 0;
+  }
+}

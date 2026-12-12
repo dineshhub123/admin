@@ -60,6 +60,8 @@ export class PincodeManagementComponent {
   addPincode() {
     const dialogRef = this.dialog.open(AddPincodeDailogComponent, {
       width: '610px',
+      maxWidth: '95vw',
+      maxHeight: '90vh',
       disableClose: true
     });
 
@@ -93,6 +95,8 @@ export class PincodeManagementComponent {
   edit(item: PincodeData) {
     const dialogRef = this.dialog.open(AddPincodeDailogComponent, {
       width: '610px',
+      maxWidth: '95vw',
+      maxHeight: '90vh',
       disableClose: true,
       data: item
     });

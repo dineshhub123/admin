@@ -10,6 +10,7 @@ export const environment = {
   },
 
   getAdminLoginDetailsApiURL: 'https://ruralx.in/api/getAdminLoginDetails.php',
+  getAllUsersApiUrl: 'https://ruralx.in/api/getAllUser.php',
   searchApiUrl: 'https://ruralx.in/api/search_product.php',
   uploadDataApiUrl: 'https://ruralx.in/api/uploadAdminData.php',
   insertAdminLoginDetailsApiUrl: 'https://ruralx.in/api/insertAdminLoginDetails.php',

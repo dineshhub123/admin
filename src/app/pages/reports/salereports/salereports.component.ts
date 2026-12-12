@@ -18,7 +18,7 @@ interface ProductMarginRow {
 interface SupplierPurchase {
   name: string;
   store: string;
-  category: string;
+  category: string[];
   purchaseValue: number;
   quantity: number;
   products: number;
@@ -33,7 +33,7 @@ interface SupplierPurchase {
 })
 export class SalereportsComponent {
   readonly rangeOptions = ['Today', 'Yesterday', 'This Week', 'This Month', 'This Year', 'Custom Range'];
-  readonly storeOptions = ['All Stores', 'Nagpur Store', 'Pune Store', 'Mumbai Store'];
+  readonly storeOptions = ['All Stores', 'Waraseoni Store'];
   readonly categoryOptions = ['All Categories', 'Clothing', 'Footwear'];
   readonly reportOptions = [
     'Product Margin',
@@ -45,39 +45,29 @@ export class SalereportsComponent {
   ];
 
   readonly products: ProductMarginRow[] = [
-    { id: 'product_003', name: 'Mens Shirts', category: 'Clothing', store: 'Nagpur Store', supplier: 'Nagpur Textiles', quantity: 12, purchasePrice: 350, purchaseTotal: 4200, sellingPrice: 500, salesTotal: 6000, margin: 1800, date: '2026-12-08' },
-    { id: 'product_004', name: 'Mens Shirt', category: 'Clothing', store: 'Pune Store', supplier: 'Sagar Dresses', quantity: 8, purchasePrice: 900, purchaseTotal: 7200, sellingPrice: 1200, salesTotal: 9600, margin: 2400, date: '2026-12-07' },
-    { id: 'product_005', name: 'Womens Saree', category: 'Clothing', store: 'Nagpur Store', supplier: 'Balaji Fashion', quantity: 5, purchasePrice: 600, purchaseTotal: 3000, sellingPrice: 1000, salesTotal: 5000, margin: 2000, date: '2026-12-06' },
-    { id: 'product_006', name: 'Womens Daily Saree', category: 'Clothing', store: 'Mumbai Store', supplier: 'Sagar Dresses', quantity: 10, purchasePrice: 700, purchaseTotal: 7000, sellingPrice: 1200, salesTotal: 12000, margin: 5000, date: '2026-12-05' },
-    { id: 'product_007', name: 'Boys Sports Shoes', category: 'Footwear', store: 'Pune Store', supplier: 'Shree Footwear Co.', quantity: 6, purchasePrice: 1200, purchaseTotal: 7200, sellingPrice: 1800, salesTotal: 10800, margin: 3600, date: '2026-12-04' },
-    { id: 'product_008', name: 'Womens Sandals', category: 'Footwear', store: 'Nagpur Store', supplier: 'Shree Footwear Co.', quantity: 9, purchasePrice: 800, purchaseTotal: 7200, sellingPrice: 1300, salesTotal: 11700, margin: 4500, date: '2026-12-03' },
-    { id: 'product_009', name: 'Cotton Kurta', category: 'Clothing', store: 'Mumbai Store', supplier: 'Nagpur Textiles', quantity: 7, purchasePrice: 500, purchaseTotal: 3500, sellingPrice: 900, salesTotal: 6300, margin: 2800, date: '2026-12-02' }
+    { id: 'product_003', name: 'Mens Shirts', category: 'Clothing', store: 'Waraseoni Store', supplier: 'Nagpur Textiles', quantity: 12, purchasePrice: 350, purchaseTotal: 4200, sellingPrice: 500, salesTotal: 6000, margin: 1800, date: '2026-12-08' },
+    { id: 'product_004', name: 'Mens Shirt', category: 'Clothing', store: 'Waraseoni Store', supplier: 'Sagar Dresses', quantity: 8, purchasePrice: 900, purchaseTotal: 7200, sellingPrice: 1200, salesTotal: 9600, margin: 2400, date: '2026-12-07' },
+    { id: 'product_005', name: 'Womens Saree', category: 'Clothing', store: 'Waraseoni Store', supplier: 'Balaji Fashion', quantity: 5, purchasePrice: 600, purchaseTotal: 3000, sellingPrice: 1000, salesTotal: 5000, margin: 2000, date: '2026-12-06' },
+    { id: 'product_006', name: 'Womens Daily Saree', category: 'Clothing', store: 'Waraseoni Store', supplier: 'Sagar Dresses', quantity: 10, purchasePrice: 700, purchaseTotal: 7000, sellingPrice: 1200, salesTotal: 12000, margin: 5000, date: '2026-12-05' },
+    { id: 'product_007', name: 'Boys Sports Shoes', category: 'Footwear', store: 'Waraseoni Store', supplier: 'Shree Footwear Co.', quantity: 6, purchasePrice: 1200, purchaseTotal: 7200, sellingPrice: 1800, salesTotal: 10800, margin: 3600, date: '2026-12-04' },
+    { id: 'product_008', name: 'Womens Sandals', category: 'Footwear', store: 'Waraseoni Store', supplier: 'Shree Footwear Co.', quantity: 9, purchasePrice: 800, purchaseTotal: 7200, sellingPrice: 1300, salesTotal: 11700, margin: 4500, date: '2026-12-03' },
+    { id: 'product_009', name: 'Cotton Kurta', category: 'Clothing', store: 'Waraseoni Store', supplier: 'Nagpur Textiles', quantity: 7, purchasePrice: 500, purchaseTotal: 3500, sellingPrice: 900, salesTotal: 6300, margin: 2800, date: '2026-12-02' }
   ];
 
   readonly supplierPurchases: SupplierPurchase[] = [
-    { name: 'Nagpur Textiles', store: 'Nagpur Store', category: 'Clothing', purchaseValue: 34000, quantity: 60, products: 8, lastPurchase: '08 Dec 2026', purchaseDate: '2026-12-08' },
-    { name: 'Sagar Dresses', store: 'Pune Store', category: 'Clothing', purchaseValue: 22500, quantity: 42, products: 6, lastPurchase: '07 Dec 2026', purchaseDate: '2026-12-07' },
-    { name: 'Shree Footwear Co.', store: 'Nagpur Store', category: 'Footwear', purchaseValue: 18000, quantity: 35, products: 5, lastPurchase: '06 Dec 2026', purchaseDate: '2026-12-06' },
-    { name: 'Balaji Fashion', store: 'Mumbai Store', category: 'Clothing', purchaseValue: 14000, quantity: 27, products: 4, lastPurchase: '05 Dec 2026', purchaseDate: '2026-12-05' },
-    { name: 'Jaipur Fabrics', store: 'Mumbai Store', category: 'Clothing', purchaseValue: 13000, quantity: 24, products: 4, lastPurchase: '04 Dec 2026', purchaseDate: '2026-12-04' },
-    { name: 'Metro Footwear', store: 'Pune Store', category: 'Footwear', purchaseValue: 12000, quantity: 22, products: 3, lastPurchase: '03 Dec 2026', purchaseDate: '2026-12-03' },
-    { name: 'Gujarat Garments', store: 'Nagpur Store', category: 'Clothing', purchaseValue: 11500, quantity: 20, products: 2, lastPurchase: '02 Dec 2026', purchaseDate: '2026-12-02' },
-    { name: 'Delhi Traders', store: 'Pune Store', category: 'Clothing', purchaseValue: 10500, quantity: 19, products: 2, lastPurchase: '01 Dec 2026', purchaseDate: '2026-12-01' },
-    { name: 'Royal Fashion', store: 'Mumbai Store', category: 'Footwear', purchaseValue: 10000, quantity: 17, products: 2, lastPurchase: '30 Nov 2026', purchaseDate: '2026-11-30' },
-    { name: 'Other Suppliers', store: 'Pune Store', category: 'Footwear', purchaseValue: 10900, quantity: 12, products: 2, lastPurchase: '29 Nov 2026', purchaseDate: '2026-11-29' }
+    { name: 'India Chappal Nagpur', store: 'Waraseoni Store', category: ['Clothing'], purchaseValue: 56500, quantity: 102, products: 14, lastPurchase: '08 Dec 2026', purchaseDate: '2026-12-08' },
+    { name: 'Nagpur Hosiery', store: 'Waraseoni Store', category: ['Footwear', 'Clothing'], purchaseValue: 32000, quantity: 62, products: 9, lastPurchase: '06 Dec 2026', purchaseDate: '2026-12-06' },
+    { name: 'Gurudev Saree', store: 'Waraseoni Store', category: ['Clothing', 'Footwear'], purchaseValue: 25000, quantity: 46, products: 7, lastPurchase: '04 Dec 2026', purchaseDate: '2026-12-04' },
+    { name: 'Rout Imitation', store: 'Waraseoni Store', category: ['Clothing'], purchaseValue: 22000, quantity: 39, products: 4, lastPurchase: '02 Dec 2026', purchaseDate: '2026-12-02' },
+    { name: 'Shubham Dresses', store: 'Waraseoni Store', category: ['Footwear'], purchaseValue: 20900, quantity: 29, products: 4, lastPurchase: '30 Nov 2026', purchaseDate: '2026-11-30' }
   ];
 
   readonly detailedPurchases: SupplierPurchase[] = [
-    { name: 'Nagpur Textiles', store: 'Nagpur Store', category: 'Clothing', purchaseValue: 34000, quantity: 60, products: 8, lastPurchase: '08 Dec 2026', purchaseDate: '2026-12-08' },
-    { name: 'Sagar Dresses', store: 'Pune Store', category: 'Clothing', purchaseValue: 22500, quantity: 42, products: 6, lastPurchase: '07 Dec 2026', purchaseDate: '2026-12-07' },
-    { name: 'Shree Footwear Co.', store: 'Nagpur Store', category: 'Footwear', purchaseValue: 18000, quantity: 35, products: 5, lastPurchase: '06 Dec 2026', purchaseDate: '2026-12-06' },
-    { name: 'Balaji Fashion', store: 'Mumbai Store', category: 'Clothing', purchaseValue: 14000, quantity: 27, products: 4, lastPurchase: '05 Dec 2026', purchaseDate: '2026-12-05' },
-    { name: 'Jaipur Fabrics', store: 'Mumbai Store', category: 'Clothing', purchaseValue: 13000, quantity: 24, products: 4, lastPurchase: '04 Dec 2026', purchaseDate: '2026-12-04' },
-    { name: 'Metro Footwear', store: 'Pune Store', category: 'Footwear', purchaseValue: 12000, quantity: 22, products: 3, lastPurchase: '03 Dec 2026', purchaseDate: '2026-12-03' },
-    { name: 'Gujarat Garments', store: 'Nagpur Store', category: 'Clothing', purchaseValue: 11500, quantity: 20, products: 2, lastPurchase: '02 Dec 2026', purchaseDate: '2026-12-02' },
-    { name: 'Delhi Traders', store: 'Pune Store', category: 'Clothing', purchaseValue: 10500, quantity: 19, products: 2, lastPurchase: '01 Dec 2026', purchaseDate: '2026-12-01' },
-    { name: 'Royal Fashion', store: 'Mumbai Store', category: 'Footwear', purchaseValue: 10000, quantity: 17, products: 2, lastPurchase: '30 Nov 2026', purchaseDate: '2026-11-30' },
-    { name: 'Other Suppliers', store: 'Pune Store', category: 'Footwear', purchaseValue: 10900, quantity: 12, products: 2, lastPurchase: '29 Nov 2026', purchaseDate: '2026-11-29' }
+    { name: 'India Chappal Nagpur', store: 'Waraseoni Store', category: ['Clothing'], purchaseValue: 56500, quantity: 102, products: 14, lastPurchase: '08 Dec 2026', purchaseDate: '2026-12-08' },
+    { name: 'Nagpur Hosiery', store: 'Waraseoni Store', category: ['Footwear', 'Clothing'], purchaseValue: 32000, quantity: 62, products: 9, lastPurchase: '06 Dec 2026', purchaseDate: '2026-12-06' },
+    { name: 'Gurudev Saree', store: 'Waraseoni Store', category: ['Clothing', 'Footwear'], purchaseValue: 25000, quantity: 46, products: 7, lastPurchase: '04 Dec 2026', purchaseDate: '2026-12-04' },
+    { name: 'Rout Imitation', store: 'Waraseoni Store', category: ['Clothing'], purchaseValue: 22000, quantity: 39, products: 4, lastPurchase: '02 Dec 2026', purchaseDate: '2026-12-02' },
+    { name: 'Shubham Dresses', store: 'Waraseoni Store', category: ['Footwear'], purchaseValue: 20900, quantity: 29, products: 4, lastPurchase: '30 Nov 2026', purchaseDate: '2026-11-30' }
   ];
 
   selectedRange = 'Today';
@@ -87,6 +77,7 @@ export class SalereportsComponent {
   selectedCategory = 'All Categories';
   appliedCategory = 'All Categories';
   selectedReport = 'Product Margin';
+  isPrinting = false;
   showSales = true;
   showPurchase = true;
   showMargin = true;
@@ -177,6 +168,7 @@ export class SalereportsComponent {
   }
 
   get pagedReportRows(): string[][] {
+    if (this.isPrinting) return this.reportRows;
     const start = (this.currentPage - 1) * this.pageSize;
     return this.reportRows.slice(start, start + this.pageSize);
   }
@@ -192,12 +184,13 @@ export class SalereportsComponent {
   get filteredSuppliers(): SupplierPurchase[] {
     return this.supplierPurchases.filter(row =>
       (this.appliedStore === 'All Stores' || row.store === this.appliedStore) &&
-      (this.appliedCategory === 'All Categories' || row.category === this.appliedCategory) &&
+      (this.appliedCategory === 'All Categories' || row.category.includes(this.appliedCategory)) &&
       (this.appliedRange !== 'Custom Range' || (row.purchaseDate >= this.appliedStartDate && row.purchaseDate <= this.appliedEndDate))
     );
   }
 
   get pagedSuppliers(): SupplierPurchase[] {
+    if (this.isPrinting) return this.filteredSuppliers;
     const start = (this.supplierCurrentPage - 1) * this.supplierPageSize;
     return this.filteredSuppliers.slice(start, start + this.supplierPageSize);
   }
@@ -229,12 +222,13 @@ export class SalereportsComponent {
   get filteredDetailedPurchases(): SupplierPurchase[] {
     return this.detailedPurchases.filter(row =>
       (this.appliedStore === 'All Stores' || row.store === this.appliedStore) &&
-      (this.appliedCategory === 'All Categories' || row.category === this.appliedCategory) &&
+      (this.appliedCategory === 'All Categories' || row.category.includes(this.appliedCategory)) &&
       (this.appliedRange !== 'Custom Range' || (row.purchaseDate >= this.appliedStartDate && row.purchaseDate <= this.appliedEndDate))
     );
   }
 
   get pagedDetailedPurchases(): SupplierPurchase[] {
+    if (this.isPrinting) return this.filteredDetailedPurchases;
     const start = (this.detailedCurrentPage - 1) * this.detailedPageSize;
     return this.filteredDetailedPurchases.slice(start, start + this.detailedPageSize);
   }
@@ -248,6 +242,7 @@ export class SalereportsComponent {
   }
 
   get detailedPageStart(): number {
+    if (this.isPrinting) return this.filteredDetailedPurchases.length ? 1 : 0;
     return this.filteredDetailedPurchases.length ? (this.detailedCurrentPage - 1) * this.detailedPageSize + 1 : 0;
   }
 
@@ -470,6 +465,17 @@ export class SalereportsComponent {
     link.download = `profit-margin-${this.selectedReport.toLowerCase().replace(/ /g, '-')}.csv`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+
+  printReport(): void {
+    this.isPrinting = true;
+    setTimeout(() => {
+      try {
+        window.print();
+      } finally {
+        this.isPrinting = false;
+      }
+    }, 0);
   }
 
   private get periodFactor(): number {

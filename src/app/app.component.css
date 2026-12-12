@@ -265,6 +265,35 @@ mat-expansion-panel {
   color: white;
 }
 
+::ng-deep .sidebar-container .mat-expansion-panel,
+::ng-deep .sidebar-container .mat-expansion-panel-header,
+::ng-deep .sidebar-container .mat-expansion-panel-content,
+::ng-deep .sidebar-container .mat-expansion-panel-body {
+  background-color: #062d51 !important;
+}
+
+::ng-deep .sidebar-container .mat-expansion-panel-header {
+  color: #fff !important;
+}
+
+::ng-deep .sidebar-container .mat-expansion-panel-header-title {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+::ng-deep .sidebar-container .mat-expansion-panel-header-title > mat-icon {
+  flex: 0 0 24px;
+  margin: 0;
+}
+
+::ng-deep .sidebar-container .mat-expansion-panel-header-title > span {
+  margin-left: 0 !important;
+  white-space: nowrap;
+}
+
 mat-icon {
   color: white;
 }

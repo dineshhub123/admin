@@ -66,6 +66,7 @@ import { GoogleAuthenticatorSetupComponent } from './google-authenticator-setup/
 import { ChangePasswordComponent } from './change-password/change-password.component';
 import { PincodeManagementComponent } from './pincode-management/pincode-management.component';
 import { AddPincodeDailogComponent } from './add-pincode-dailog/add-pincode-dailog.component'; 
+import { UsersComponent } from './pages/users/users.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -100,7 +101,8 @@ import { AddPincodeDailogComponent } from './add-pincode-dailog/add-pincode-dail
     GoogleAuthenticatorSetupComponent,
     ChangePasswordComponent,
     PincodeManagementComponent,
-    AddPincodeDailogComponent
+    AddPincodeDailogComponent,
+    UsersComponent
   ],
   imports: [
     BrowserModule,

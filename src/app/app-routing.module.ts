@@ -26,6 +26,7 @@ import { TwoFactorAuthenticatorComponent } from './two-factor-authenticator/two-
 import { GoogleAuthenticatorSetupComponent } from './google-authenticator-setup/google-authenticator-setup.component';
 import { ChangePasswordComponent } from './change-password/change-password.component';
 import { PincodeManagementComponent } from './pincode-management/pincode-management.component';
+import { UsersComponent } from './pages/users/users.component';
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
   { path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard]},
@@ -36,6 +37,7 @@ const routes: Routes = [
   { path: '2fa-otp', component: TwoFactorAuthenticatorComponent },
   { path: '2fa-setup', component: GoogleAuthenticatorSetupComponent },
   { path: 'pincode-manage', component: PincodeManagementComponent, canActivate: [AuthGuard] },
+  { path: 'users', component: UsersComponent, canActivate: [AuthGuard] },
   { path: 'uploadproduct', component: UploadComponent, canActivate: [AuthGuard] },
   { path: 'orderlist', component: OrderlistComponent, canActivate: [AuthGuard] },
   { path: 'returnlist', component: ReturnOrderComponent, canActivate: [AuthGuard] },

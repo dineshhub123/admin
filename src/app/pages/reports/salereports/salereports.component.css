@@ -42,6 +42,10 @@
 .green-text{color:#008c2d!important;font-weight:700}
 .table-toolbar { height:42px; display:flex; align-items:center; justify-content:space-between; }
 .table-tabs { display:flex; gap:5px }.table-tabs button{height:34px;padding:0 12px}.export{height:34px;border:1px solid #dfe4ec;background:#fff;border-radius:7px;padding:0 12px;display:flex;align-items:center;gap:6px;font-size:12px}.export mat-icon{font-size:17px;width:17px;height:17px}
+.table-actions { display:flex; align-items:center; gap:8px; }
+.print { height:34px; border:1px solid #dfe4ec; background:#fff; border-radius:7px; padding:0 12px; display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer; }
+.print mat-icon { font-size:17px; width:17px; height:17px; }
+.print-report-title { display:none; }
 .bottom-grid { height:251px;display:grid;grid-template-columns:minmax(720px,2.15fr) minmax(330px,1fr);gap:9px }.product-table-panel{overflow:hidden}.product-table,.detailed-table{width:100%;border-collapse:collapse;font-size:11px}.product-table th,.product-table td{padding:6px 7px;border-bottom:1px solid #edf0f4;text-align:left;white-space:nowrap}.product-table thead th{height:30px;background:#f5f7fb;font-weight:700}.product-table tbody td{height:31px}.product-table tfoot td{height:32px;font-size:13px;font-weight:800;background:#fff;border-top:1px solid #dfe4ec}.product-table tfoot td:nth-child(n+5){color:#1b1f25}
 .detailed-panel{display:flex;flex-direction:column;overflow:hidden}.detailed-panel h3{display:flex;align-items:flex-start;gap:8px;flex:0 0 38px}.detailed-panel h3 mat-icon{color:#1778d8;width:20px;height:20px;font-size:20px}.detailed-table-scroll{min-height:0;flex:1 1 auto;overflow-y:auto;overflow-x:hidden}.detailed-table th,.detailed-table td{padding:5px 7px;border-bottom:1px solid #edf0f4;text-align:right;overflow-wrap:anywhere}.detailed-table th:first-child,.detailed-table td:first-child,.detailed-table th:nth-child(2),.detailed-table td:nth-child(2){text-align:left}.detailed-table thead th{position:sticky;top:0;z-index:2;background:#f5f7fb}.detailed-table tfoot td{font-size:13px;font-weight:800;border-top:1px solid #dfe4ec}.detailed-table tfoot td:nth-child(3){color:#008c2d}
 .filter-error { margin:-7px 0 8px; color:#c62828; font-size:12px; }
@@ -50,7 +54,7 @@
 .date-box input:disabled { color:#293449; opacity:1; }
 .date-separator { color:#788294; }
 .filter-row button,.table-tabs button,.export { cursor:pointer; }
-.range-tabs button:not(.selected):hover,.table-tabs button:not(.selected):hover,.export:hover { border-color:#2d73df; color:#2d73df; }
+.range-tabs button:not(.selected):hover,.table-tabs button:not(.selected):hover,.export:hover,.print:hover { border-color:#2d73df; color:#2d73df; }
 .product-table-panel { display:flex; flex-direction:column; overflow:hidden; }
 .table-scroll { min-height:0; flex:1 1 auto; overflow:auto; }
 .product-table thead th { position:sticky; top:0; z-index:2; }
@@ -100,4 +104,23 @@
   .table-tabs { overflow-x:auto; max-width:calc(100% - 100px); }
   .table-tabs button { flex:0 0 auto; }
   .bottom-grid { grid-template-columns:minmax(0,1fr); }
+}
+@page { size: landscape; margin: 10mm; }
+@media print {
+  .profit-page { position:static!important; inset:auto!important; width:100%!important; height:auto!important; min-height:0!important; overflow:visible!important; background:#fff; color:#000; }
+  .profit-main { display:block; height:auto; }
+  .profit-header,.summary-grid,.analytics-grid,.detailed-panel { display:none!important; }
+  .profit-content { height:auto!important; min-height:0; overflow:visible!important; padding:10px 0 0; }
+  .filter-row,.filter-error,.pagination { display:none!important; }
+  .table-toolbar { height:auto; margin:0 0 8px; }
+  .table-tabs,.table-actions { display:none!important; }
+  .print-report-title { display:block!important; font-size:14pt; font-weight:700; }
+  .bottom-grid { display:block; height:auto; }
+  .product-table-panel { display:block; width:100%; overflow:visible!important; box-shadow:none; }
+  .table-scroll { height:auto!important; min-height:0; max-height:none; overflow:visible!important; }
+  .product-table thead th { position:static; }
+  .product-table { width:100%; table-layout:fixed; font-size:7pt; }
+  .product-table th,.product-table td { padding:3px 2px; white-space:normal; overflow-wrap:anywhere; word-break:break-word; }
+  .product-table tr { break-inside:avoid; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 }

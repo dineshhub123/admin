@@ -24,6 +24,45 @@ describe('SalereportsComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('shows only Waraseoni Store and filters report data to that store', () => {
+    expect(component.storeOptions).toEqual(['All Stores', 'Waraseoni Store']);
+
+    component.selectedStore = 'Waraseoni Store';
+    component.applyFilters();
+
+    expect(component.filteredProducts.length).toBe(7);
+    expect(component.filteredSuppliers.length).toBe(5);
+    expect(component.filteredDetailedPurchases.length).toBe(5);
+  });
+
+  it('uses the requested supplier names and includes combined rows in category filters', () => {
+    expect(component.filteredSuppliers.map(row => row.name)).toEqual([
+      'India Chappal Nagpur',
+      'Nagpur Hosiery',
+      'Gurudev Saree',
+      'Rout Imitation',
+      'Shubham Dresses'
+    ]);
+
+    component.selectedCategory = 'Footwear';
+    component.applyFilters();
+
+    expect(component.filteredSuppliers.map(row => row.name)).toEqual([
+      'Nagpur Hosiery',
+      'Gurudev Saree',
+      'Shubham Dresses'
+    ]);
+  });
+
+  it('includes all filtered rows when preparing the report for print', () => {
+    component.isPrinting = true;
+
+    expect(component.pagedReportRows.length).toBe(component.reportRows.length);
+    expect(component.pagedSuppliers.length).toBe(component.filteredSuppliers.length);
+    expect(component.pagedDetailedPurchases.length).toBe(component.filteredDetailedPurchases.length);
+    expect(component.detailedPageStart).toBe(1);
+  });
+
   it('filters dummy products by a custom date range', () => {
     component.selectRange('Custom Range');
     component.startDate = '2026-12-02';
@@ -64,21 +103,23 @@ describe('SalereportsComponent', () => {
   });
 
   it('paginates wholesale purchase records without changing their totals', () => {
-    expect(component.filteredDetailedPurchases.length).toBe(10);
-    expect(component.pagedDetailedPurchases.length).toBe(5);
+    component.detailedPageSize = 3;
+    expect(component.filteredDetailedPurchases.length).toBe(5);
+    expect(component.pagedDetailedPurchases.length).toBe(3);
     expect(component.detailedTotalPages).toBe(2);
 
     component.nextDetailedPage();
 
     expect(component.detailedCurrentPage).toBe(2);
-    expect(component.pagedDetailedPurchases.length).toBe(5);
+    expect(component.pagedDetailedPurchases.length).toBe(2);
     expect(component.detailedPurchaseTotal).toBe(156400);
     expect(component.detailedProductTotal).toBe(38);
   });
 
   it('paginates the supplier summary and keeps its totals consistent', () => {
-    expect(component.filteredSuppliers.length).toBe(10);
-    expect(component.pagedSuppliers.length).toBe(5);
+    component.supplierPageSize = 3;
+    expect(component.filteredSuppliers.length).toBe(5);
+    expect(component.pagedSuppliers.length).toBe(3);
     expect(component.supplierTotalPages).toBe(2);
     expect(component.supplierPurchaseTotal).toBe(156400);
     expect(component.supplierQuantityTotal).toBe(278);
@@ -87,6 +128,6 @@ describe('SalereportsComponent', () => {
     component.nextSupplierPage();
 
     expect(component.supplierCurrentPage).toBe(2);
-    expect(component.supplierPageStart).toBe(6);
+    expect(component.supplierPageStart).toBe(4);
   });
 });
